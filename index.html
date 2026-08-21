@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host Friendly Bees — A professionally managed solitary bee programme</title>
+<meta name="description" content="Host Friendly Bees — a professionally managed solitary bee programme for biodiversity and sustainability projects. You host the bees, we manage the programme.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --teal:        #1E4E5F;   /* deep petrol-teal */
+    --teal-dark:   #163B49;
+    --teal-mid:    #245161;   /* headings on light */
+    --teal-soft:   #47707D;
+    --gold:        #CDA434;
+    --gold-dark:   #B48E26;
+    --gold-soft:   #E7CE85;
+    --cream:       #FFF9EF;
+    --cream-2:     #F6EEDC;
+    --cream-3:     #EFE4C9;
+    --ink:         #22312F;   /* body text on light */
+    --ink-soft:    #55605C;
+    --line:        #E4D9BE;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  *{ -webkit-font-smoothing: antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold); color:#fff; }
+
+  h1,h2,h3,h4,.display{ font-family:var(--serif); }
+
+  /* ---------- Eyebrow / kicker ---------- */
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--teal-soft);
+  }
+  .eyebrow.gold{ color:var(--gold-dark); }
+  .eyebrow.on-dark{ color:var(--gold-soft); }
+
+  /* ---------- Buttons ---------- */
+  .btn-hfb{
+    font-family:var(--sans);
+    font-weight:600;
+    letter-spacing:.02em;
+    border-radius:100px;
+    padding:.8rem 1.7rem;
+    border:1.5px solid transparent;
+    transition:all .22s ease;
+    font-size:.95rem;
+  }
+  .btn-gold{
+    background:var(--gold);
+    color:#fff;
+  }
+  .btn-gold:hover{ background:var(--gold-dark); color:#fff; transform:translateY(-1px); box-shadow:0 8px 22px -8px rgba(180,142,38,.6); }
+  .btn-outline-dark-teal{
+    color:var(--teal);
+    border-color:var(--teal);
+    background:transparent;
+  }
+  .btn-outline-dark-teal:hover{ background:var(--teal); color:#fff; }
+  .btn-outline-cream{
+    color:#fff;
+    border-color:rgba(255,255,255,.55);
+    background:transparent;
+  }
+  .btn-outline-cream:hover{ background:#fff; color:var(--teal); }
+  .btn-sm-hfb{ padding:.55rem 1.2rem; font-size:.88rem; }
+
+  .link-arrow{
+    color:var(--teal);
+    font-weight:600;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:.5rem;
+    transition:gap .2s ease, color .2s ease;
+  }
+  .link-arrow:hover{ gap:.8rem; color:var(--gold-dark); }
+  .link-arrow svg{ width:1.1em; height:1.1em; }
+
+  /* ---------- Navbar ---------- */
+  .navbar-hfb{
+    padding:1rem 0;
+    transition:all .25s ease;
+    background:var(--cream);
+  }
+  .navbar-hfb.scrolled{
+    box-shadow:0 6px 30px -18px rgba(22,59,73,.35);
+    padding:.55rem 0;
+  }
+  .navbar-hfb .nav-link{
+    font-weight:600;
+    color:var(--ink);
+    font-size:.95rem;
+    margin:0 .35rem;
+    letter-spacing:.01em;
+  }
+  .navbar-hfb .nav-link:hover{ color:var(--gold-dark); }
+  .brand{ display:flex; align-items:center; gap:.6rem; text-decoration:none; }
+  .brand .brand-text{
+    font-family:var(--serif);
+    font-weight:700;
+    color:var(--teal);
+    line-height:1.05;
+    letter-spacing:.01em;
+  }
+  .brand .brand-sub{
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:.6rem;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 500px at 85% -10%, #F3E7C6 0%, rgba(243,231,198,0) 60%),
+      var(--cream);
+    padding:4.5rem 0 3rem;
+    position:relative;
+  }
+  .hero h1{
+    font-weight:600;
+    color:var(--teal);
+    line-height:1.08;
+    letter-spacing:-.01em;
+  }
+  .hero .lead{
+    color:var(--ink-soft);
+    max-width:34rem;
+  }
+  .hero .tagline{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--teal-mid);
+    font-size:1.05rem;
+  }
+  .hero-img-wrap{ position:relative; }
+  .hero-img{
+    border-radius:20px;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    box-shadow:0 30px 60px -30px rgba(22,59,73,.5);
+  }
+  .hero-badge{
+    position:absolute;
+    bottom:-1.2rem; left:-1.2rem;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:.7rem 1rem;
+    box-shadow:0 18px 40px -22px rgba(22,59,73,.45);
+    display:flex; align-items:center; gap:.65rem;
+  }
+  .hero-badge .num{ font-family:var(--serif); font-weight:700; font-size:1.4rem; color:var(--teal); line-height:1; }
+  .hero-badge .lbl{ font-size:.72rem; color:var(--ink-soft); line-height:1.15; font-weight:600; }
+
+  /* ---------- Sections ---------- */
+  .section{ padding:5.5rem 0; }
+  .section-tight{ padding:4rem 0; }
+  .section-cream{ background:var(--cream); }
+  .section-cream-2{ background:var(--cream-2); }
+  .section-dark{ background:var(--teal); color:#fff; }
+  .section-dark .eyebrow{ color:var(--gold-soft); }
+  .section-dark h2{ color:#fff; }
+  .section-dark p{ color:rgba(255,255,255,.82); }
+
+  h2.display{ font-weight:600; color:var(--teal); letter-spacing:-.01em; }
+  .section-dark h2.display{ color:#fff; }
+
+  .body-copy{ color:var(--ink-soft); font-size:1.05rem; line-height:1.7; }
+
+  /* ---------- Step cards ---------- */
+  .step-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.6rem 1.5rem;
+    height:100%;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .step-card:hover{ transform:translateY(-5px); box-shadow:0 24px 48px -26px rgba(22,59,73,.35); }
+  .step-num{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:var(--cream-2);
+    color:var(--teal);
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+    margin-bottom:1rem;
+  }
+  .step-card h3{ font-size:1.25rem; font-weight:600; color:var(--teal); margin-bottom:.5rem; }
+  .step-card p{ color:var(--ink-soft); font-size:.95rem; margin:0; }
+
+  /* ---------- Sector tags ---------- */
+  .sector{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:1.4rem 1.3rem;
+    height:100%;
+  }
+  .sector .icon{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--teal);
+    margin-bottom:.9rem;
+  }
+  .sector h3{ font-family:var(--sans); font-weight:700; font-size:1rem; color:var(--teal); margin-bottom:.25rem; }
+  .sector p{ color:var(--ink-soft); font-size:.85rem; margin:0; }
+
+  /* ---------- Dark feature (Why Red Mason) ---------- */
+  .check-list{ list-style:none; padding:0; margin:0; }
+  .check-list li{
+    display:flex; gap:.8rem;
+    padding:.65rem 0;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    color:rgba(255,255,255,.9);
+    font-size:.98rem;
+  }
+  .check-list li:last-child{ border-bottom:0; }
+  .check-list .tick{
+    flex:0 0 auto;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--gold);
+    color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    margin-top:.1rem;
+  }
+  .check-list .tick svg{ width:.72em; height:.72em; }
+  .img-rounded{ border-radius:20px; width:100%; object-fit:cover; }
+
+  /* ---------- Season timeline ---------- */
+  .season{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.6rem 1.4rem;
+    height:100%;
+    position:relative;
+  }
+  .season .season-tag{
+    display:inline-block;
+    font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold-dark);
+    background:var(--cream-2);
+    border-radius:100px;
+    padding:.32rem .75rem;
+    margin-bottom:.9rem;
+  }
+  .season h3{ font-size:1.2rem; font-weight:600; color:var(--teal); margin-bottom:.5rem; }
+  .season p{ color:var(--ink-soft); font-size:.92rem; margin:0; }
+
+  /* ---------- Stats ---------- */
+  .stat{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:1.3rem 1.1rem;
+    text-align:center;
+    height:100%;
+  }
+  .stat .val{ font-family:var(--serif); font-weight:700; font-size:2.1rem; color:var(--teal); line-height:1; }
+  .stat .lbl{ font-size:.76rem; color:var(--ink-soft); font-weight:600; margin-top:.45rem; letter-spacing:.02em; }
+
+  /* ---------- Mockups ---------- */
+  .mockup{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:0 30px 70px -40px rgba(22,59,73,.55);
+    overflow:hidden;
+  }
+  .mockup .mock-bar{
+    display:flex; align-items:center; gap:.5rem;
+    padding:.8rem 1.1rem;
+    border-bottom:1px solid var(--line);
+    background:var(--cream-2);
+  }
+  .mockup .dot{ width:11px;height:11px;border-radius:50%; }
+  .mockup .mock-title{ font-family:var(--serif); font-weight:600; color:var(--teal); }
+  .mockup .mock-body{ padding:1.4rem 1.4rem 1.6rem; }
+
+  .report-head{ border-bottom:2px solid var(--teal); padding-bottom:.7rem; margin-bottom:1.2rem; }
+  .report-head .rpt{ font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--teal-soft); font-weight:700; }
+  .report-head .rpt-name{ font-family:var(--serif); font-weight:700; font-size:1.5rem; color:var(--teal); }
+
+  .bar-chart{ display:flex; align-items:flex-end; gap:.8rem; height:150px; }
+  .bar-chart .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar-chart .bar{
+    width:100%; max-width:56px;
+    background:var(--teal);
+    border-radius:8px 8px 3px 3px;
+    position:relative;
+  }
+  .bar-chart .bar.gold{ background:var(--gold); }
+  .bar-chart .bar .val{ position:absolute; top:-1.4rem; left:50%; transform:translateX(-50%); font-size:.72rem; font-weight:700; color:var(--teal); }
+  .bar-chart .yr{ font-size:.72rem; color:var(--ink-soft); margin-top:.45rem; font-weight:600; }
+
+  .stage-row{ display:flex; align-items:center; gap:.7rem; padding:.5rem 0; font-size:.9rem; color:var(--ink); }
+  .stage-dot{ width:12px;height:12px;border-radius:50%; flex:0 0 auto; }
+  .stage-dot.done{ background:var(--gold); }
+  .stage-dot.now{ background:var(--teal); box-shadow:0 0 0 4px rgba(30,78,95,.15); }
+  .stage-dot.todo{ background:#E5E0D0; }
+
+  .table-hfb{ font-size:.88rem; }
+  .table-hfb thead th{
+    font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--teal-soft); border-bottom:1px solid var(--line); font-weight:700;
+  }
+  .table-hfb td{ border-color:var(--line); color:var(--ink); vertical-align:middle; }
+  .pill{
+    font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:.28rem .6rem; border-radius:100px;
+  }
+  .pill.green{ background:#E4EFE2; color:#3C6B47; }
+  .pill.amber{ background:var(--cream-2); color:var(--gold-dark); }
+
+  /* ---------- Pricing ---------- */
+  .price-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.6rem 1.4rem;
+    height:100%;
+    text-align:center;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .price-card:hover{ transform:translateY(-5px); box-shadow:0 26px 50px -28px rgba(22,59,73,.4); }
+  .price-card.featured{
+    background:var(--teal);
+    color:#fff;
+    border-color:var(--teal);
+  }
+  .price-card .tier{ font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--teal-soft); }
+  .price-card.featured .tier{ color:var(--gold-soft); }
+  .price-card .amount{ font-family:var(--serif); font-weight:700; font-size:2.5rem; color:var(--teal); line-height:1; margin:.5rem 0 .15rem; }
+  .price-card.featured .amount{ color:#fff; }
+  .price-card .per{ font-size:.78rem; color:var(--ink-soft); }
+  .price-card.featured .per{ color:rgba(255,255,255,.7); }
+
+  .price-note{
+    font-size:1.05rem;
+  }
+  .price-big{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:2rem;
+    color:var(--teal);
+  }
+
+  /* ---------- FAQ ---------- */
+  .accordion-hfb .accordion-item{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px !important;
+    margin-bottom:.8rem;
+    overflow:hidden;
+  }
+  .accordion-hfb .accordion-button{
+    font-family:var(--sans);
+    font-weight:600;
+    color:var(--teal);
+    background:#fff;
+    padding:1.1rem 1.3rem;
+    font-size:1rem;
+    box-shadow:none;
+  }
+  .accordion-hfb .accordion-button:not(.collapsed){
+    background:var(--cream-2);
+    color:var(--teal);
+  }
+  .accordion-hfb .accordion-button::after{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%231E4E5F' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z'/%3E%3C/svg%3E");
+    background-size:14px;
+  }
+  .accordion-hfb .accordion-button:not(.collapsed)::after{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23CDA434' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M2 8a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11A.5.5 0 0 1 2 8z'/%3E%3C/svg%3E");
+    background-size:14px;
+  }
+  .accordion-hfb .accordion-body{ color:var(--ink-soft); font-size:.95rem; line-height:1.65; }
+
+  /* ---------- Founder quote ---------- */
+  .quote-block{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:2.5rem;
+    position:relative;
+  }
+  .quote-mark{
+    font-family:var(--serif);
+    font-size:5rem;
+    line-height:.6;
+    color:var(--gold);
+    display:block;
+  }
+  .quote-text{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.45rem;
+    color:var(--teal);
+    line-height:1.5;
+  }
+  .quote-by{ font-weight:700; color:var(--teal); }
+  .quote-role{ color:var(--ink-soft); font-size:.88rem; }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--teal);
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(800px 400px at 15% 120%, rgba(205,164,52,.25), transparent 60%);
+  }
+  .cta h2{ color:#fff; font-weight:600; letter-spacing:-.01em; }
+
+  /* ---------- Footer ---------- */
+  .footer{ background:var(--teal-dark); color:rgba(255,255,255,.75); padding:4rem 0 2rem; font-size:.92rem; }
+  .footer h6{ color:#fff; font-family:var(--sans); font-weight:700; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:1rem; }
+  .footer a{ color:rgba(255,255,255,.75); text-decoration:none; }
+  .footer a:hover{ color:var(--gold-soft); }
+  .footer .f-link{ display:block; padding:.28rem 0; }
+  .footer .brand-text{ color:#fff; }
+  .footer .brand-sub{ color:var(--gold-soft); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:3rem;
+    padding-top:1.5rem;
+    font-size:.82rem;
+    color:rgba(255,255,255,.55);
+  }
+  .social-btn{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#fff; margin-right:.4rem; transition:all .2s ease;
+  }
+  .social-btn:hover{ background:var(--gold); border-color:var(--gold); color:#fff; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (max-width: 991.98px){
+    .hero{ padding:3rem 0 2rem; }
+    .hero h1{ font-size:2.3rem; }
+  }
+  @media (max-width: 575.98px){
+    .section{ padding:4rem 0; }
+    .hero h1{ font-size:1.95rem; }
+    .quote-text{ font-size:1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg navbar-hfb sticky-top" id="mainNav">
+  <div class="container">
+    <a class="brand" href="#top">
+      <span style="width:42px;height:42px;flex:0 0 auto;">
+        <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#FFF9EF" stroke="#E4D9BE"/>
+          <g transform="translate(10,8) scale(1)">
+            <ellipse cx="14" cy="26" rx="9" ry="12" fill="#CDA434"/>
+            <rect x="5" y="16" width="18" height="5" rx="2.5" fill="#1E4E5F"/>
+            <rect x="5" y="25" width="18" height="5" rx="2.5" fill="#1E4E5F"/>
+            <rect x="5" y="34" width="18" height="4.5" rx="2.25" fill="#1E4E5F"/>
+            <circle cx="14" cy="8" r="5.5" fill="#1E4E5F"/>
+            <ellipse cx="6" cy="16" rx="7" ry="4" fill="#fff" opacity=".8" transform="rotate(-25 6 16)"/>
+            <ellipse cx="22" cy="16" rx="7" ry="4" fill="#fff" opacity=".8" transform="rotate(25 22 16)"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-text d-block" style="font-size:1.25rem;">Host Friendly Bees</span>
+        <span class="brand-sub d-block">Solitary Bee Programme</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#what-you-receive">What You Receive</a></li>
+        <li class="nav-item"><a class="nav-link" href="#partner-portal">Partner Portal</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faqs">FAQs</a></li>
+      </ul>
+      <a href="#book" class="btn btn-hfb btn-gold btn-sm-hfb">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-3 reveal">A professionally managed solitary bee programme</p>
+        <h1 class="display-3 mb-4 reveal" style="font-size:clamp(2rem,4.4vw,3.4rem);">
+          For biodiversity and sustainability projects.
+        </h1>
+        <p class="lead reveal">
+          You host the bees, we manage the programme. The bees tell the story of your habitat.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4 reveal">
+          <a href="#how-it-works" class="btn btn-hfb btn-gold">How it works</a>
+          <a href="#book" class="btn btn-hfb btn-outline-dark-teal">Book a Discovery Call</a>
+        </div>
+        <p class="tagline mt-4 mb-0 reveal">Native Red Mason Bees, managed through their full annual cycle.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-img-wrap reveal">
+          <img src="assets/hero.jpg" alt="A red mason bee on a wildflower" class="hero-img" style="aspect-ratio:5/4;">
+          <div class="hero-badge">
+            <span class="num">86%</span>
+            <span class="lbl">average<br>emergence rate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MEASURABLE BIODIVERSITY ACTION ===================== -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-3 reveal">Measurable biodiversity action</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">A result you can measure</h2>
+        <p class="body-copy mt-4 reveal">
+          You've planted and nurtured your wildflower meadows, native and ornamental planting,
+          trees and hedgerows, creating space for nature. Host Friendly Bees builds on your hard
+          work by introducing a population of native Red Mason Bees to your site, where they
+          forage, pollinate and nest.
+        </p>
+        <p class="body-copy reveal">
+          We manage that population through its annual cycle, caring for the cocoons, recording
+          the results and compiling them into an Annual Project Report you can use in your
+          biodiversity reporting.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6 reveal">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Habitat provides forage</h3>
+              <p>Your nesting box arrives with the season's cocoons, ready for you to put in place.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>Bees pollinate</h3>
+              <p>Females visit flower after flower across the site, moving pollen as they go.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Bees reproduce</h3>
+              <p>They gather pollen and nectar for their nests, lay their eggs and create the next generation.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3>Results are recorded</h3>
+              <p>The cocoons come back to us to be cleaned, candled and counted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTORS ===================== -->
+<section class="section-tight section-cream-2">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="sector">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+          </div>
+          <h3>Water Companies</h3>
+          <p>Reservoirs, catchments &amp; treatment sites</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="sector">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18L12 4l9 14M6 18h12"/></svg>
+          </div>
+          <h3>Rail &amp; Councils</h3>
+          <p>Lineside &amp; infrastructure land, parks, verges &amp; public greenspace</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="sector">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+          </div>
+          <h3>Industrial estates</h3>
+          <p>Landscaped grounds &amp; shared green spaces</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="sector">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L1 9l11 6 11-6-11-6zM1 15l11 6 11-6"/></svg>
+          </div>
+          <h3>Universities</h3>
+          <p>Campuses &amp; research estates</p>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-5 mb-0 reveal" style="font-family:var(--serif); font-weight:600; font-size:1.35rem; color:var(--teal);">
+      Whether you manage a single site or dozens, we scale to fit.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== POLLINATING THE HABITAT ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2">
+        <p class="eyebrow mb-3 reveal">Pollinating the habitat</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">Pollinating the habitat you've created</h2>
+        <p class="body-copy mt-4 reveal">
+          Throughout spring and early summer, our bees move pollen from flower to flower,
+          adding to — not competing with — the pollination already taking place across your site.
+        </p>
+        <a href="#why" class="link-arrow mt-2 reveal">Why Red Mason Bees?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="col-lg-6 order-lg-1 reveal">
+        <img src="assets/meadow.jpg" alt="A wildflower meadow in spring" class="img-rounded" style="aspect-ratio:4/3; box-shadow:0 30px 60px -30px rgba(22,59,73,.5);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY RED MASON BEES ===================== -->
+<section class="section section-dark" id="why">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <img src="assets/masonbee.jpg" alt="A red mason bee near its nesting box" class="img-rounded" style="aspect-ratio:4/3;">
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow on-dark mb-3 reveal">Why Red Mason Bees?</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">Gentle, reliable, native pollinators</h2>
+        <p class="mt-4 reveal" style="color:rgba(255,255,255,.82); line-height:1.7; font-size:1.02rem;">
+          We use Red Mason Bees because they're among Britain's most reliable native pollinators —
+          gentle, non-aggressive and able to forage across a wide range of flowering plants.
+        </p>
+        <p class="reveal" style="color:rgba(255,255,255,.82); line-height:1.7; font-size:1.02rem;">
+          They carry pollen loosely on the underside of their bodies, brushing it onto nearly every
+          flower they visit. They also readily establish in managed nesting boxes, making them
+          ideally suited to the programme. They're active from March and keep working through the
+          wind and light rain of a British spring.
+        </p>
+        <ul class="check-list mt-4 reveal">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>Gentle and non-aggressive around staff and visitors</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>Superb pollinators across a wide range of plants</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>Readily nest in managed boxes — easy to support</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>Active March onwards, through a British spring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS / ANNUAL CYCLE ===================== -->
+<section class="section section-cream" id="how-it-works">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-3 reveal">How it works</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">Managed through the full annual cycle</h2>
+        <p class="body-copy mt-4 reveal">
+          Without proper care, nesting material can build up mites, parasitic wasps and fungal
+          disease, harming the very bees it's meant to support. That's why we manage the entire
+          annual cycle, rather than leaving the nesting material in place from one generation
+          to the next.
+        </p>
+        <p class="body-copy reveal">
+          You install the bee house once, and it stays permanently on your site. Each year, the
+          nesting box and cocoons come back to us for winter care before returning to your site
+          in spring.
+        </p>
+        <p class="body-copy reveal">
+          While the nesting box is in place, anyone you choose is welcome to observe the bees for
+          themselves.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6 reveal">
+            <div class="season">
+              <span class="season-tag">Spring</span>
+              <h3>Delivery</h3>
+              <p>Your nesting box arrives with the season's cocoons, ready for you to put in place.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="season">
+              <span class="season-tag">Spring &amp; early summer</span>
+              <h3>The bees at work</h3>
+              <p>The bees emerge, forage, pollinate and nest.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="season">
+              <span class="season-tag">Autumn</span>
+              <h3>Return</h3>
+              <p>You return the nesting box to us.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 reveal">
+            <div class="season">
+              <span class="season-tag">Winter</span>
+              <h3>Care &amp; storage</h3>
+              <p>We clean, candle, grade and record the cocoons, sterilise the nesting box and store everything safely until spring.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== A YEAR AT YOUR HABITAT ===================== -->
+<section class="section section-cream-2">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-3 reveal">A year at your habitat</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">Your Annual Project Report</h2>
+        <p class="body-copy mt-4 reveal">
+          Every season, we record what matters: cocoons released, emergence rate and new cocoons
+          produced. We also grade returned cocoons by size, giving an estimated female count for
+          each population.
+        </p>
+        <p class="body-copy reveal">
+          We bring those results together in your Annual Project Report — a dated, citable record
+          you can draw on for your biodiversity reporting.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-sm-3 reveal"><div class="stat"><div class="val">100</div><div class="lbl">Cocoons released</div></div></div>
+          <div class="col-6 col-sm-3 reveal"><div class="stat"><div class="val">86%</div><div class="lbl">Emergence rate</div></div></div>
+          <div class="col-6 col-sm-3 reveal"><div class="stat"><div class="val">240</div><div class="lbl">New cocoons</div></div></div>
+          <div class="col-6 col-sm-3 reveal"><div class="stat"><div class="val">50%</div><div class="lbl">Est. female</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal">
+        <div class="mockup">
+          <div class="mock-bar">
+            <span class="dot" style="background:#E0807E;"></span>
+            <span class="dot" style="background:#E7CE85;"></span>
+            <span class="dot" style="background:#8FC79B;"></span>
+            <span class="ms-2 mock-title">A Year at Your Habitat</span>
+          </div>
+          <div class="mock-body">
+            <div class="report-head">
+              <span class="rpt d-block">Annual Project Report</span>
+              <span class="rpt-name">Northbank Water</span>
+              <span class="pill amber mt-2 d-inline-block">Illustrative example data</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-6"><div class="stat"><div class="val">100</div><div class="lbl">Cocoons released</div></div></div>
+              <div class="col-6"><div class="stat"><div class="val">86%</div><div class="lbl">Emergence rate</div></div></div>
+              <div class="col-6"><div class="stat"><div class="val">240</div><div class="lbl">New cocoons produced</div></div></div>
+              <div class="col-6"><div class="stat"><div class="val">50%</div><div class="lbl">Estimated female</div></div></div>
+            </div>
+            <div class="bar-chart mt-4">
+              <div class="bar-col"><div class="bar" style="height:40%;"><span class="val">120</span></div><span class="yr">2022</span></div>
+              <div class="bar-col"><div class="bar" style="height:55%;"><span class="val">180</span></div><span class="yr">2023</span></div>
+              <div class="bar-col"><div class="bar" style="height:50%;"><span class="val">160</span></div><span class="yr">2024</span></div>
+              <div class="bar-col"><div class="bar gold" style="height:80%;"><span class="val">240</span></div><span class="yr">2025</span></div>
+              <div class="bar-col"><div class="bar" style="height:72%;"><span class="val">220</span></div><span class="yr">2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTNER PORTAL ===================== -->
+<section class="section" id="partner-portal">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <p class="eyebrow mb-3 reveal">Your Partner Portal</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">An at-a-glance view of your programme</h2>
+        <p class="body-copy mt-4 reveal">
+          Every partner gets their own login to the Partner Portal. See your totals for the season,
+          compare performance year on year and look at each programme's own record.
+        </p>
+        <p class="body-copy reveal">
+          The same data feeds your Annual Project Report, while the Partner Portal lets you follow
+          the programme throughout the year — cocoons released, bees emerging, nesting underway.
+        </p>
+        <p class="body-copy reveal">
+          One season gives you a result. Over successive seasons, those results build a picture of
+          how each population is performing.
+        </p>
+        <a href="#" class="btn btn-hfb btn-gold mt-2 reveal">Preview the Partner Portal</a>
+      </div>
+      <div class="col-lg-6 order-lg-1 reveal">
+        <div class="mockup">
+          <div class="mock-bar">
+            <span class="dot" style="background:#E0807E;"></span>
+            <span class="dot" style="background:#E7CE85;"></span>
+            <span class="dot" style="background:#8FC79B;"></span>
+            <span class="ms-2 mock-title">Partner Portal</span>
+          </div>
+          <div class="mock-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="mock-title" style="font-size:1.15rem;">Northbank Water</span>
+              <span class="pill green">BRB</span>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-6 col-sm-3"><div class="stat" style="padding:1rem .6rem;"><div class="val" style="font-size:1.5rem;">300</div><div class="lbl">Cocoons released</div></div></div>
+              <div class="col-6 col-sm-3"><div class="stat" style="padding:1rem .6rem;"><div class="val" style="font-size:1.5rem;">86%</div><div class="lbl">Emergence rate</div></div></div>
+              <div class="col-6 col-sm-3"><div class="stat" style="padding:1rem .6rem;"><div class="val" style="font-size:1.5rem;">580</div><div class="lbl">New cocoons</div></div></div>
+              <div class="col-6 col-sm-3"><div class="stat" style="padding:1rem .6rem;"><div class="val" style="font-size:1.5rem;">3/3</div><div class="lbl">Sites reporting</div></div></div>
+            </div>
+
+            <div class="row g-4 mt-2">
+              <div class="col-md-7">
+                <p class="mb-1" style="font-weight:700; font-size:.85rem; color:var(--teal);">Year on year — new cocoons produced</p>
+                <div class="bar-chart">
+                  <div class="bar-col"><div class="bar" style="height:100%;"><span class="val">240</span></div><span class="yr">2022</span></div>
+                  <div class="bar-col"><div class="bar" style="height:75%;"><span class="val">180</span></div><span class="yr">2023</span></div>
+                  <div class="bar-col"><div class="bar" style="height:50%;"><span class="val">120</span></div><span class="yr">2024</span></div>
+                  <div class="bar-col"><div class="bar gold" style="height:25%;"><span class="val">60</span></div><span class="yr">2025</span></div>
+                  <div class="bar-col"><div class="bar" style="height:0%;"></div><span class="yr">2026</span></div>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <p class="mb-1" style="font-weight:700; font-size:.85rem; color:var(--teal);">Current seasonal stage</p>
+                <div class="stage-row"><span class="stage-dot done"></span> Cocoons released</div>
+                <div class="stage-row"><span class="stage-dot done"></span> Bees emerging</div>
+                <div class="stage-row"><span class="stage-dot now"></span> Nesting underway</div>
+                <div class="stage-row"><span class="stage-dot todo"></span> Box returned</div>
+                <p class="mt-2 mb-0" style="font-size:.75rem; color:var(--ink-soft);">Annual Project Report 2026 — available from November.</p>
+              </div>
+            </div>
+
+            <div class="table-responsive mt-4">
+              <p class="mb-1" style="font-weight:700; font-size:.85rem; color:var(--teal);">Site records</p>
+              <table class="table table-hfb mb-0">
+                <thead>
+                  <tr><th>Site</th><th>Stage</th><th class="text-end">Released</th><th class="text-end">Produced</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Thornhill Reservoir</td><td><span class="pill amber">Nesting</span></td><td class="text-end">120</td><td class="text-end">260</td></tr>
+                  <tr><td>Calderbrook Depot</td><td><span class="pill green">Complete</span></td><td class="text-end">100</td><td class="text-end">240</td></tr>
+                  <tr><td>Ashfield Business Park</td><td><span class="pill amber">Nesting</span></td><td class="text-end">80</td><td class="text-end">180</td></tr>
+                </tbody>
+              </table>
+              <p class="mt-3 mb-0" style="font-size:.74rem; color:var(--ink-soft);">Illustrative example data. Site names and figures are for demonstration only.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHAT'S INCLUDED / PRICING ===================== -->
+<section class="section section-cream-2" id="what-you-receive">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="eyebrow mb-3 reveal">What's included</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">Everything in the programme</h2>
+        <p class="price-note mt-4 reveal">
+          <span class="price-big">£99</span> a year for a fully managed programme, including the
+          bee population, bee house and nesting box.
+        </p>
+        <ul class="check-list mt-4 reveal" style="--tw:0;">
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">A professionally managed Red Mason Bee population</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Bee house and nesting box, built from FSC-certified Accoya</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Annual cocoon cleaning, candling and health screening</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Sterilisation and controlled winter storage</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Your own Partner Portal login</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Your Annual Project Report</span></li>
+          <li><span class="tick" style="background:var(--teal);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span style="color:var(--ink);">Ongoing programme management and support, year-round</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6 col-xl-3 reveal">
+            <div class="price-card featured">
+              <div class="tier">Initial programme</div>
+              <div class="amount">£995</div>
+              <div class="per">each, per year</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3 reveal">
+            <div class="price-card">
+              <div class="tier">2–4 programmes</div>
+              <div class="amount">£945</div>
+              <div class="per">each, per year</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3 reveal">
+            <div class="price-card">
+              <div class="tier">5–9 programmes</div>
+              <div class="amount">£895</div>
+              <div class="per">each, per year</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3 reveal">
+            <div class="price-card">
+              <div class="tier">10+ programmes</div>
+              <div class="amount">£845</div>
+              <div class="per">each, per year</div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-4 reveal" style="color:var(--ink-soft); font-size:.92rem;">Reduced rates for hosting more than one.</p>
+        <div class="reveal">
+          <a href="#book" class="btn btn-hfb btn-gold">Book a Discovery Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WE TRACK ===================== -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <img src="assets/beehouse.jpg" alt="A bee house with nesting tubes" class="img-rounded" style="aspect-ratio:4/3;">
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow on-dark mb-3 reveal">What we can show</p>
+        <h2 class="display-5 reveal" style="font-weight:600;">A native pollinator population, living and reproducing on your site</h2>
+        <p class="mt-4 reveal" style="color:rgba(255,255,255,.82); line-height:1.7; font-size:1.02rem;">
+          We track the managed Red Mason Bee population you host — cocoons released, emergence
+          rate and new cocoons produced. What we can show is that a native pollinator population
+          is living and reproducing on your site.
+        </p>
+        <a href="#partner-portal" class="btn btn-hfb btn-outline-cream mt-2 reveal">See the data</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section" id="faqs">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <p class="eyebrow mb-3 text-center reveal">Frequently asked questions</p>
+        <h2 class="display-5 text-center reveal" style="font-weight:600;">Didn't find your answer? Get in touch.</h2>
+        <div class="accordion accordion-hfb mt-5 reveal" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Is the Red Mason Bee endangered?</button></h3>
+            <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Red Mason Bees are not currently endangered, but like many wild pollinators they face pressures from habitat loss. Hosting a managed population provides reliable nesting and forage, supporting a thriving local population on your site.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Why Red Mason Bees, and not honeybees?</button></h3>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">A honeybee hive concentrates tens of thousands of bees in one place, which can crowd out wild bees competing for the same forage. Red Mason Bees don't concentrate like that — they nest individually, alongside the pollinators already using your site.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Aren't there already pollinators on our site?</button></h3>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Almost certainly — and that's a good thing. Our bees add to, rather than compete with, the pollination already taking place across your site, and give you a measurable, recorded population to report on.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">Why can't we just put up a bee hotel?</button></h3>
+            <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Without proper care, nesting material can build up mites, parasitic wasps and fungal disease, harming the very bees it's meant to support. We manage the entire annual cycle — cleaning, candling and sterilising — to keep the population healthy.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">What do you measure?</button></h3>
+            <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Cocoons released, emergence rate and new cocoons produced each season, plus a size-graded estimate of the female count. All of it is compiled into your Annual Project Report.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">Is it safe to have bees on-site with staff or visitors?</button></h3>
+            <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Red Mason Bees are gentle and non-aggressive, and do not defend a hive like honeybees. They are safe to have around staff and visitors, and are fascinating to observe.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">Are you insured?</button></h3>
+            <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes — we carry full public liability insurance. Details are available on request.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">What's involved for us as the host?</button></h3>
+            <div id="q8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">You install the bee house once, and it stays permanently on your site. Each year the nesting box and cocoons come back to us for winter care, then return to your site in spring. The rest is managed by us.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">What if a season underperforms?</button></h3>
+            <div id="q9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Each season is recorded transparently in your Annual Project Report. We manage the population to give it the best possible conditions, and successive seasons build a clear picture of performance over time.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">Does this count toward Biodiversity Net Gain (BNG)?</button></h3>
+            <div id="q10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">A recorded, measurable native pollinator population can support your biodiversity reporting and evidence of biodiversity action on site. We provide the citable data to draw on.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q11">We manage multiple sites — does this scale?</button></h3>
+            <div id="q11" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Whether you manage a single site or dozens, we scale to fit, with reduced rates for hosting more than one programme.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q12">When can we start?</button></h3>
+            <div id="q12" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Cocoons are delivered each spring. Get in touch to book a Discovery Call and we'll slot you into the next available season.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOUNDER ===================== -->
+<section class="section section-cream-2">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-4 reveal">
+        <img src="assets/founder.jpg" alt="The founder of Host Friendly Bees" class="img-rounded" style="aspect-ratio:3/4;">
+      </div>
+      <div class="col-lg-8">
+        <div class="quote-block reveal">
+          <span class="quote-mark">“</span>
+          <p class="quote-text">
+            I'm fascinated by mason bees and how much a female achieves in such a short life.
+            Host Friendly Bees came from that fascination, and from seeing how much good work
+            people are already doing to create and restore habitats.
+          </p>
+          <div class="mt-4">
+            <span class="quote-by d-block">Founder</span>
+            <span class="quote-role">Host Friendly Bees</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta section" id="book">
+  <div class="container position-relative">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <p class="eyebrow on-dark mb-3 reveal">Get started</p>
+        <h2 class="display-4 reveal" style="font-weight:600;">Could your habitat support a managed Red Mason Bee population?</h2>
+        <p class="mt-4 reveal" style="color:rgba(255,255,255,.85); font-size:1.15rem;">
+          You host the bees, we manage the programme.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center mt-4 reveal">
+          <a href="mailto:hello@hostfriendlybees.co.uk" class="btn btn-hfb btn-gold btn-lg" style="font-size:1.02rem;">Book a Discovery Call</a>
+          <a href="mailto:hello@hostfriendlybees.co.uk" class="btn btn-hfb btn-outline-cream btn-lg" style="font-size:1.02rem;">hello@hostfriendlybees.co.uk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a class="brand" href="#top">
+          <span style="width:42px;height:42px;flex:0 0 auto;">
+            <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" fill="transparent" stroke="rgba(255,255,255,.25)"/>
+              <g transform="translate(10,8)">
+                <ellipse cx="14" cy="26" rx="9" ry="12" fill="#CDA434"/>
+                <rect x="5" y="16" width="18" height="5" rx="2.5" fill="#163B49"/>
+                <rect x="5" y="25" width="18" height="5" rx="2.5" fill="#163B49"/>
+                <rect x="5" y="34" width="18" height="4.5" rx="2.25" fill="#163B49"/>
+                <circle cx="14" cy="8" r="5.5" fill="#163B49"/>
+                <ellipse cx="6" cy="16" rx="7" ry="4" fill="#fff" opacity=".8" transform="rotate(-25 6 16)"/>
+                <ellipse cx="22" cy="16" rx="7" ry="4" fill="#fff" opacity=".8" transform="rotate(25 22 16)"/>
+              </g>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-text d-block" style="font-size:1.25rem;">Host Friendly Bees</span>
+            <span class="brand-sub d-block">Solitary Bee Programme</span>
+          </span>
+        </a>
+        <p class="mt-3 mb-0" style="max-width:20rem;">
+          A professionally managed solitary bee programme for biodiversity and sustainability projects.
+        </p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Explore</h6>
+        <a class="f-link" href="#how-it-works">How It Works</a>
+        <a class="f-link" href="#what-you-receive">What You Receive</a>
+        <a class="f-link" href="#partner-portal">Partner Portal</a>
+        <a class="f-link" href="#faqs">FAQs</a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Contact</h6>
+        <a class="f-link" href="mailto:hello@hostfriendlybees.co.uk">hello@hostfriendlybees.co.uk</a>
+        <a class="f-link" href="tel:+447788972145">07788 972145</a>
+      </div>
+      <div class="col-lg-3">
+        <h6>Company</h6>
+        <p class="mb-1">Registered office address:<br>78 Carlton Meadows, Llay, LL12 0QU</p>
+        <p class="mb-3">Company number: 17350795</p>
+        <div>
+          <a class="social-btn" href="#" aria-label="X / Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+          <a class="social-btn" href="#" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.27 2.2-3.27 4.49V24H8V8z"/></svg></a>
+          <a class="social-btn" href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.36 1.03.42 2.22.07 1.28.07 1.67.07 4.86s0 3.58-.07 4.86c-.06 1.19-.25 1.8-.42 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.17-1.03.36-2.22.42-1.28.07-1.67.07-4.86.07s-3.58 0-4.86-.07c-1.19-.06-1.8-.25-2.22-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.36-1.03-.42-2.22C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.86c.06-1.19.25-1.8.42-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.03-.36 2.22-.42C8.42 2.2 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.51 0-4.75.07-1.09.05-1.68.23-2.07.39-.52.2-.89.44-1.28.83-.39.39-.63.76-.83 1.28-.16.39-.34.98-.39 2.07C2.6 9.99 2.6 10.36 2.6 12s0 2.01.07 3.35c.05 1.09.23 1.68.39 2.07.2.52.44.89.83 1.28.39.39.76.63 1.28.83.39.16.98.34 2.07.39 1.24.07 1.61.07 4.75.07s3.51 0 4.75-.07c1.09-.05 1.68-.23 2.07-.39.52-.2.89-.44 1.28-.83.39-.39.63-.76.83-1.28.16-.39.34-.98.39-2.07.07-1.34.07-1.71.07-3.35s0-2.01-.07-3.35c-.05-1.09-.23-1.68-.39-2.07-.2-.52-.44-.89-.83-1.28a3.4 3.4 0 0 0-1.28-.83c-.39-.16-.98-.34-2.07-.39-1.24-.07-1.61-.07-4.75-.07zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.24-8.32a1.14 1.14 0 1 1-2.28 0 1.14 1.14 0 0 1 2.28 0z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>© 2026 Host Friendly Bees. All rights reserved.</span>
+      <span>Website proudly designed by Greenlights Digital.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar shadow on scroll
+  const nav = document.getElementById('mainNav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
